@@ -1,0 +1,38 @@
+.game-board {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px;
+}
+
+.tubes-container {
+    display: grid;
+    /* Force 5 columns, width dynamic based on device */
+    grid-template-columns: repeat(5, calc(var(--tube-width) + 2px));
+    gap: max(2vh, 8px) 6px;
+    /* Dynamically scale gaps vertically on taller screens */
+    justify-content: center;
+    align-content: center;
+    width: 100%;
+    margin: 0 auto;
+    padding: max(1vh, 5px) 0;
+}
+
+/* Responsive grid for different tube counts */
+@media (max-width: 380px) {
+    .tubes-container {
+        /* On very narrow screens, slightly reduce grid width */
+        grid-template-columns: repeat(5, calc(var(--tube-width) - 2px));
+        gap: max(1.5vh, 6px) 4px;
+    }
+}
+
+/* Vertical spacing adjustment for different screen heights natively handled by max(vh) gaps above */
+/* If really cramped, CSS calc scales variables, removing need for transform scales in most cases */
+@media (max-height: 650px) {
+    .game-board {
+        padding: 5px;
+        align-items: flex-end;
+    }
+}

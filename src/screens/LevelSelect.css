@@ -1,0 +1,425 @@
+/* ============================
+   LEVEL SELECT - CHAPTER BASED
+   ============================ */
+.level-select-screen {
+    height: 100vh;
+    height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    padding: 14px;
+    padding-top: calc(12px + var(--safe-area-top, 0px));
+    padding-bottom: calc(60px + var(--safe-area-bottom, 0px));
+    box-sizing: border-box;
+    overflow: hidden;
+}
+
+/* ---- HEADER ---- */
+.ls-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+}
+
+.ls-back {
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 10px;
+    color: white;
+    font-size: 18px;
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+.ls-back:active {
+    transform: scale(0.92);
+}
+
+.ls-title {
+    flex: 1;
+    text-align: center;
+    font-size: 17px;
+    font-weight: 800;
+    color: white;
+}
+
+.ls-coins {
+    background: rgba(255, 215, 0, 0.1);
+    border: 1px solid rgba(255, 215, 0, 0.2);
+    padding: 6px 12px;
+    border-radius: 16px;
+    font-size: 13px;
+    font-weight: 700;
+    color: #fbbf24;
+    flex-shrink: 0;
+}
+
+/* ---- CHAPTER NAV ---- */
+.chapter-nav {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 10px;
+}
+
+.chapter-arrow {
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+    color: white;
+    font-size: 22px;
+    font-weight: 700;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: all 0.15s;
+}
+
+.chapter-arrow:active {
+    transform: scale(0.9);
+}
+
+.chapter-arrow:disabled {
+    opacity: 0.2;
+    cursor: default;
+}
+
+.chapter-info {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    border-radius: 12px;
+    padding: 8px 12px;
+}
+
+.chapter-emoji {
+    font-size: 22px;
+}
+
+.chapter-text {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.chapter-name {
+    font-size: 14px;
+    font-weight: 800;
+    letter-spacing: 0.3px;
+}
+
+.chapter-range {
+    font-size: 10px;
+    color: rgba(255, 255, 255, 0.4);
+    font-weight: 600;
+}
+
+/* ---- CHAPTER PROGRESS ---- */
+.chapter-progress {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 10px;
+}
+
+.cp-bar {
+    flex: 1;
+    height: 4px;
+    background: rgba(255, 255, 255, 0.06);
+    border-radius: 2px;
+    overflow: hidden;
+}
+
+.cp-fill {
+    height: 100%;
+    border-radius: 2px;
+    transition: width 0.4s ease;
+}
+
+.cp-text {
+    font-size: 11px;
+    font-weight: 700;
+    color: rgba(255, 255, 255, 0.45);
+    min-width: 30px;
+}
+
+.cp-jump {
+    font-size: 10px;
+    font-weight: 700;
+    color: #a78bfa;
+    background: rgba(167, 139, 250, 0.1);
+    border: 1px solid rgba(167, 139, 250, 0.2);
+    border-radius: 8px;
+    padding: 4px 8px;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.cp-jump:active {
+    transform: scale(0.95);
+}
+
+/* ---- LEVEL GRID ---- */
+.ls-scroll {
+    flex: 1;
+    overflow-y: auto;
+    overflow-x: hidden;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+}
+
+.ls-scroll::-webkit-scrollbar {
+    display: none;
+}
+
+.ls-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 10px;
+    padding-bottom: 16px;
+}
+
+/* ---- LEVEL BUTTON ---- */
+.ls-btn {
+    aspect-ratio: 1;
+    border-radius: 14px;
+    border: none;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    position: relative;
+    overflow: hidden;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.ls-btn:active:not(.locked) {
+    transform: scale(0.93);
+}
+
+/* Number */
+.ls-num {
+    font-size: 16px;
+    font-weight: 800;
+    color: white;
+    z-index: 1;
+}
+
+/* Star on completed */
+.ls-star {
+    position: absolute;
+    top: 3px;
+    right: 3px;
+    font-size: 9px;
+    z-index: 1;
+}
+
+/* Lock on locked */
+.ls-lock {
+    position: absolute;
+    bottom: 3px;
+    font-size: 10px;
+    opacity: 0.4;
+    z-index: 1;
+}
+
+/* ---- STATE: COMPLETED ---- */
+.ls-btn.done {
+    background: linear-gradient(135deg, #059669 0%, #10b981 100%);
+    box-shadow: 0 2px 8px rgba(16, 185, 129, 0.25);
+}
+
+.ls-btn.done .ls-num {
+    color: white;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+}
+
+/* ---- STATE: CURRENT ---- */
+.ls-btn.current {
+    background: linear-gradient(135deg, #6366f1 0%, #a855f7 100%);
+    box-shadow:
+        0 4px 14px rgba(124, 58, 237, 0.4),
+        0 0 0 2px var(--glow, #a78bfa);
+    transform: scale(1.08);
+    z-index: 5;
+    animation: lvlPulse 2s ease-in-out infinite;
+}
+
+.ls-btn.current .ls-num {
+    font-size: 18px;
+    text-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
+}
+
+@keyframes lvlPulse {
+
+    0%,
+    100% {
+        box-shadow: 0 4px 14px rgba(124, 58, 237, 0.4), 0 0 0 2px var(--glow, #a78bfa);
+    }
+
+    50% {
+        box-shadow: 0 6px 20px rgba(124, 58, 237, 0.6), 0 0 0 3px var(--glow, #a78bfa);
+    }
+}
+
+/* ---- STATE: LOCKED ---- */
+.ls-btn.locked {
+    background: rgba(255, 255, 255, 0.02);
+    border-color: rgba(255, 255, 255, 0.04);
+    cursor: default;
+}
+
+.ls-btn.locked .ls-num {
+    font-size: 13px;
+    color: rgba(255, 255, 255, 0.15);
+}
+
+/* ---- STATE: BOSS LEVEL ---- */
+.ls-btn.boss:not(.locked) {
+    border: 1px solid rgba(255, 215, 0, 0.35);
+    box-shadow: 0 0 10px rgba(255, 215, 0, 0.15);
+}
+
+.ls-btn.boss.done {
+    background: linear-gradient(135deg, #b8860b 0%, #ffd700 100%);
+    box-shadow: 0 2px 10px rgba(255, 215, 0, 0.3);
+}
+
+/* ---- STATE: RELIEF LEVEL ---- */
+.ls-btn.relief:not(.locked) {
+    border: 1px solid rgba(74, 222, 128, 0.2);
+}
+
+.ls-btn.relief.done {
+    background: linear-gradient(135deg, #059669 0%, #4ade80 100%);
+}
+
+/* ---- BADGE (Boss/Relief indicator) ---- */
+.ls-badge {
+    position: absolute;
+    bottom: 2px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 9px;
+    z-index: 2;
+}
+
+/* ---- RESPONSIVE ---- */
+@media (max-height: 680px) {
+    .ls-grid {
+        gap: 8px;
+    }
+
+    .ls-btn {
+        border-radius: 12px;
+    }
+
+    .ls-num {
+        font-size: 14px;
+    }
+
+    .chapter-nav {
+        margin-bottom: 8px;
+    }
+}
+
+@media (min-width: 500px) {
+    .level-select-screen {
+        max-width: 440px;
+        margin: 0 auto;
+    }
+}
+
+/* ─── iPad Responsive (768px+) ──────────────────────────────────────── */
+@media (min-width: 768px) {
+    .level-select-screen {
+        max-width: 560px;
+        margin: 0 auto;
+        padding: 20px;
+        padding-top: calc(20px + var(--safe-area-top, 0px));
+        padding-bottom: calc(80px + var(--safe-area-bottom, 0px));
+    }
+
+    .ls-header {
+        margin-bottom: 16px;
+    }
+
+    .ls-back,
+    .chapter-arrow {
+        width: 44px;
+        height: 44px;
+        font-size: 22px;
+        border-radius: 14px;
+    }
+
+    .ls-title {
+        font-size: 20px;
+    }
+
+    .ls-coins {
+        padding: 8px 16px;
+        font-size: 15px;
+        border-radius: 18px;
+    }
+
+    .chapter-info {
+        padding: 10px 16px;
+        border-radius: 14px;
+    }
+
+    .chapter-name {
+        font-size: 16px;
+    }
+
+    .chapter-range {
+        font-size: 12px;
+    }
+
+    /* iPad: 7 column grid — butonlar daha büyük & rahat */
+    .ls-grid {
+        grid-template-columns: repeat(7, 1fr);
+        gap: 12px;
+        padding-bottom: 20px;
+    }
+
+    .ls-btn {
+        border-radius: 16px;
+    }
+
+    .ls-num {
+        font-size: 18px;
+    }
+
+    .ls-btn.current .ls-num {
+        font-size: 20px;
+    }
+
+    .cp-bar {
+        height: 5px;
+    }
+
+    .cp-text {
+        font-size: 12px;
+    }
+
+    .cp-jump {
+        font-size: 12px;
+        padding: 5px 10px;
+    }
+}

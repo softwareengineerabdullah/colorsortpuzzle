@@ -1,0 +1,290 @@
+.login-calendar-screen {
+    width: 100%;
+    height: 100vh;
+    height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    padding: 16px;
+    padding-top: env(safe-area-inset-top);
+    padding-bottom: calc(20px + env(safe-area-inset-bottom));
+    background: radial-gradient(circle at top, #1a1a3e, #0a0a1a);
+    color: white;
+    overflow-y: auto;
+    box-sizing: border-box;
+}
+
+.calendar-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 16px;
+    flex-shrink: 0;
+}
+
+.calendar-header h1 {
+    font-size: 18px;
+    font-weight: 800;
+    text-shadow: 0 0 10px rgba(255, 255, 255, 0.2);
+}
+
+.calendar-subtitle {
+    text-align: center;
+    font-size: 14px;
+    color: rgba(255, 255, 255, 0.6);
+    margin-bottom: 12px;
+}
+
+.calendar-day-count {
+    color: #fbbf24;
+    font-weight: 700;
+}
+
+/* Progress Bar */
+.calendar-progress {
+    height: 6px;
+    background: rgba(255, 255, 255, 0.08);
+    border-radius: 3px;
+    margin-bottom: 20px;
+    overflow: hidden;
+}
+
+.calendar-progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #667eea, #764ba2, #f093fb);
+    border-radius: 3px;
+    transition: width 0.5s ease;
+}
+
+/* 30-Day Grid: 5 columns */
+.calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 8px;
+    flex: 1;
+    align-content: start;
+}
+
+.calendar-day {
+    aspect-ratio: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    cursor: default;
+    position: relative;
+    transition: all 0.3s ease;
+}
+
+.day-number {
+    font-size: 10px;
+    font-weight: 700;
+    color: rgba(255, 255, 255, 0.4);
+}
+
+.day-reward {
+    font-size: 13px;
+    font-weight: 800;
+    color: rgba(255, 255, 255, 0.7);
+}
+
+/* Completed Day */
+.calendar-day.completed {
+    background: rgba(74, 222, 128, 0.1);
+    border-color: rgba(74, 222, 128, 0.2);
+}
+
+.calendar-day.completed .day-number {
+    color: #4ade80;
+}
+
+.calendar-day.completed .day-reward {
+    font-size: 18px;
+}
+
+/* Today (claimable) */
+.calendar-day.today {
+    background: linear-gradient(135deg, rgba(102, 126, 234, 0.2), rgba(240, 147, 251, 0.15));
+    border: 2px solid rgba(102, 126, 234, 0.6);
+    cursor: pointer;
+    animation: todayPulse 2s ease-in-out infinite;
+    transform: scale(1.05);
+}
+
+.calendar-day.today .day-number {
+    color: #a5b4fc;
+}
+
+.calendar-day.today .day-reward {
+    color: #fff;
+    font-size: 14px;
+}
+
+.day-claim-hint {
+    position: absolute;
+    bottom: 2px;
+    font-size: 8px;
+    font-weight: 900;
+    color: #fbbf24;
+    letter-spacing: 1px;
+    animation: blink 1s infinite;
+}
+
+@keyframes blink {
+
+    0%,
+    100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0.3;
+    }
+}
+
+@keyframes todayPulse {
+
+    0%,
+    100% {
+        box-shadow: 0 0 10px rgba(102, 126, 234, 0.3);
+    }
+
+    50% {
+        box-shadow: 0 0 25px rgba(102, 126, 234, 0.5);
+    }
+}
+
+/* Locked */
+.calendar-day.locked {
+    opacity: 0.35;
+}
+
+/* Special Days (7, 14, 21, 30) */
+.calendar-day.special {
+    border-color: rgba(255, 215, 0, 0.3);
+}
+
+.calendar-day.special:not(.completed):not(.locked) .day-reward {
+    font-size: 16px;
+}
+
+.calendar-day.special.today {
+    border-color: rgba(255, 215, 0, 0.7);
+    background: linear-gradient(135deg, rgba(255, 215, 0, 0.15), rgba(249, 115, 22, 0.1));
+}
+
+/* Claim Overlay */
+.claim-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.8);
+    backdrop-filter: blur(8px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 200;
+    animation: fadeIn 0.2s ease-out;
+}
+
+.claim-card {
+    background: linear-gradient(180deg, #2a2a4e 0%, #1a1a2e 100%);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 28px;
+    padding: 40px 32px;
+    text-align: center;
+    max-width: 300px;
+    width: 90%;
+    animation: slideUp 0.3s ease-out;
+}
+
+.claim-emoji {
+    font-size: 56px;
+    margin-bottom: 12px;
+}
+
+.claim-title {
+    font-size: 20px;
+    font-weight: 800;
+    color: white;
+    margin-bottom: 8px;
+}
+
+.claim-amount {
+    font-size: 32px;
+    font-weight: 900;
+    color: #FFD700;
+    margin-bottom: 8px;
+    text-shadow: 0 0 20px rgba(255, 215, 0, 0.4);
+}
+
+.claim-bonus {
+    font-size: 16px;
+    font-weight: 700;
+    color: #4ade80;
+    margin-bottom: 16px;
+    background: rgba(74, 222, 128, 0.1);
+    padding: 8px 16px;
+    border-radius: 12px;
+    display: inline-block;
+}
+
+.claim-ok-btn {
+    width: 100%;
+    padding: 14px;
+    border: none;
+    border-radius: 16px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    margin-top: 8px;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(24px) scale(0.96);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* Completion / Wait messages */
+.calendar-complete-msg,
+.calendar-wait-msg {
+    text-align: center;
+    padding: 16px;
+    margin-top: 16px;
+    border-radius: 16px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.calendar-complete-msg {
+    background: rgba(74, 222, 128, 0.1);
+    border: 1px solid rgba(74, 222, 128, 0.2);
+    color: #4ade80;
+}
+
+.calendar-wait-msg {
+    background: rgba(251, 191, 36, 0.1);
+    border: 1px solid rgba(251, 191, 36, 0.2);
+    color: #fbbf24;
+}

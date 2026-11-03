@@ -1,0 +1,790 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Color Sort Puzzle - QR Kod Tasarımı</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: #0f0f1a;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 40px 20px;
+            color: white;
+        }
+
+        h1.page-title {
+            font-size: 28px;
+            font-weight: 900;
+            margin-bottom: 8px;
+            background: linear-gradient(135deg, #a78bfa, #f0abfc);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .page-subtitle {
+            color: rgba(255,255,255,0.5);
+            font-size: 14px;
+            margin-bottom: 40px;
+        }
+
+        /* Print controls */
+        .controls {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        .controls label {
+            font-size: 13px;
+            color: rgba(255,255,255,0.7);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .controls input[type="text"] {
+            background: rgba(255,255,255,0.08);
+            border: 1px solid rgba(255,255,255,0.15);
+            color: white;
+            padding: 8px 14px;
+            border-radius: 10px;
+            font-size: 13px;
+            font-family: inherit;
+            width: 340px;
+        }
+        .controls input[type="text"]:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+        .btn-generate {
+            padding: 8px 20px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            border: none;
+            border-radius: 10px;
+            color: white;
+            font-weight: 700;
+            font-size: 13px;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+        .btn-generate:hover { transform: scale(1.05); }
+        .btn-print {
+            padding: 8px 20px;
+            background: linear-gradient(135deg, #22c55e, #16a34a);
+            border: none;
+            border-radius: 10px;
+            color: white;
+            font-weight: 700;
+            font-size: 13px;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+        .btn-print:hover { transform: scale(1.05); }
+
+        /* ============ CARD DESIGNS GRID ============ */
+        .designs-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            width: 100%;
+            max-width: 1200px;
+        }
+
+        .design-wrapper {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+        }
+        .design-label {
+            font-size: 13px;
+            font-weight: 700;
+            color: rgba(255,255,255,0.5);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* ===== DESIGN 1: Premium Dark ===== */
+        .card-design-1 {
+            width: 300px;
+            padding: 28px 24px;
+            background: linear-gradient(180deg, #1a1a2e 0%, #16162a 40%, #0f0f1e 100%);
+            border-radius: 24px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.5), 0 0 0 1px rgba(255,255,255,0.06);
+        }
+
+        .card-design-1::before {
+            content: '';
+            position: absolute;
+            top: -60px;
+            right: -60px;
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(102,126,234,0.15) 0%, transparent 70%);
+            pointer-events: none;
+        }
+        .card-design-1::after {
+            content: '';
+            position: absolute;
+            bottom: -40px;
+            left: -40px;
+            width: 160px;
+            height: 160px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(240,147,251,0.1) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .card-header-1 {
+            text-align: center;
+            margin-bottom: 18px;
+            position: relative;
+            z-index: 1;
+        }
+        .card-header-1 .emoji-row {
+            font-size: 32px;
+            margin-bottom: 10px;
+            display: flex;
+            justify-content: center;
+            gap: 6px;
+        }
+        .card-header-1 .catch-phrase {
+            font-size: 20px;
+            font-weight: 900;
+            line-height: 1.3;
+            background: linear-gradient(135deg, #a78bfa, #f0abfc, #818cf8);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .card-header-1 .sub-phrase {
+            font-size: 12px;
+            color: rgba(255,255,255,0.45);
+            font-weight: 600;
+            margin-top: 6px;
+        }
+
+        .qr-container {
+            display: flex;
+            justify-content: center;
+            margin: 16px 0;
+            position: relative;
+            z-index: 1;
+        }
+        .qr-box {
+            background: white;
+            padding: 14px;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.3);
+        }
+        .qr-box canvas, .qr-box img {
+            width: 150px !important;
+            height: 150px !important;
+            display: block;
+        }
+
+        .card-footer-1 {
+            text-align: center;
+            position: relative;
+            z-index: 1;
+        }
+        .scan-text {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            font-size: 13px;
+            font-weight: 700;
+            color: rgba(255,255,255,0.7);
+            margin-bottom: 8px;
+        }
+        .scan-arrow {
+            display: inline-block;
+            animation: bounceDown 1.5s ease-in-out infinite;
+        }
+        @keyframes bounceDown {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(3px); }
+        }
+        .store-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(255,255,255,0.06);
+            border: 1px solid rgba(255,255,255,0.1);
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 11px;
+            color: rgba(255,255,255,0.5);
+            font-weight: 600;
+        }
+        .store-badge .gplay-icon {
+            font-size: 14px;
+        }
+        .brand-tag {
+            font-size: 9px;
+            color: rgba(255,255,255,0.2);
+            margin-top: 10px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            font-weight: 700;
+        }
+
+        /* ===== DESIGN 2: Vibrant Gradient ===== */
+        .card-design-2 {
+            width: 300px;
+            padding: 28px 24px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #a855f7 100%);
+            border-radius: 24px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(102,126,234,0.3);
+        }
+        .card-design-2::before {
+            content: '';
+            position: absolute;
+            top: -30px;
+            right: -30px;
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.08);
+        }
+        .card-design-2::after {
+            content: '';
+            position: absolute;
+            bottom: -20px;
+            left: -20px;
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.06);
+        }
+
+        .card-header-2 {
+            text-align: center;
+            margin-bottom: 18px;
+            position: relative;
+            z-index: 1;
+        }
+        .card-header-2 .emoji-row {
+            font-size: 32px;
+            margin-bottom: 10px;
+            display: flex;
+            justify-content: center;
+            gap: 6px;
+        }
+        .card-header-2 .catch-phrase {
+            font-size: 20px;
+            font-weight: 900;
+            color: white;
+            line-height: 1.3;
+            text-shadow: 0 2px 12px rgba(0,0,0,0.2);
+        }
+        .card-header-2 .sub-phrase {
+            font-size: 12px;
+            color: rgba(255,255,255,0.75);
+            font-weight: 600;
+            margin-top: 6px;
+        }
+
+        .card-footer-2 {
+            text-align: center;
+            position: relative;
+            z-index: 1;
+        }
+        .card-footer-2 .scan-text {
+            color: rgba(255,255,255,0.9);
+        }
+        .card-footer-2 .store-badge {
+            background: rgba(255,255,255,0.15);
+            border-color: rgba(255,255,255,0.25);
+            color: rgba(255,255,255,0.85);
+        }
+        .card-footer-2 .brand-tag {
+            color: rgba(255,255,255,0.35);
+        }
+
+        /* ===== DESIGN 3: Cafe Warm ===== */
+        .card-design-3 {
+            width: 300px;
+            padding: 28px 24px;
+            background: linear-gradient(180deg, #1c1917 0%, #292524 50%, #1c1917 100%);
+            border-radius: 24px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.5), 0 0 0 1px rgba(217,119,6,0.15);
+        }
+        .card-design-3::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, #f59e0b, #d97706, transparent);
+        }
+
+        .card-header-3 {
+            text-align: center;
+            margin-bottom: 18px;
+            position: relative;
+            z-index: 1;
+        }
+        .card-header-3 .cafe-line {
+            font-size: 11px;
+            color: rgba(255,255,255,0.3);
+            font-weight: 700;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+        }
+        .card-header-3 .emoji-row {
+            font-size: 32px;
+            margin-bottom: 10px;
+            display: flex;
+            justify-content: center;
+            gap: 6px;
+        }
+        .card-header-3 .catch-phrase {
+            font-size: 19px;
+            font-weight: 900;
+            line-height: 1.3;
+            background: linear-gradient(135deg, #fbbf24, #f59e0b, #d97706);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .card-header-3 .sub-phrase {
+            font-size: 12px;
+            color: rgba(255,255,255,0.4);
+            font-weight: 600;
+            margin-top: 6px;
+        }
+
+        .card-footer-3 {
+            text-align: center;
+            position: relative;
+            z-index: 1;
+        }
+        .card-footer-3 .scan-text {
+            color: rgba(255,255,255,0.6);
+        }
+        .card-footer-3 .store-badge {
+            border-color: rgba(217,119,6,0.2);
+            background: rgba(217,119,6,0.08);
+            color: rgba(255,255,255,0.45);
+        }
+        .card-footer-3 .brand-tag {
+            color: rgba(255,255,255,0.15);
+        }
+
+        /* ===== DESIGN 4: Mini Table Tent (Compact) ===== */
+        .card-design-4 {
+            width: 260px;
+            padding: 20px;
+            background: linear-gradient(180deg, #0f172a 0%, #1e1b4b 100%);
+            border-radius: 20px;
+            border: 2px solid;
+            border-image: linear-gradient(135deg, #667eea, #a855f7, #ec4899) 1;
+            border-image-slice: 1;
+            border-radius: 20px;
+            position: relative;
+            overflow: hidden;
+        }
+        /* Override border-image to keep border-radius */
+        .card-design-4 {
+            border: none;
+            position: relative;
+        }
+        .card-design-4 .border-glow {
+            position: absolute;
+            inset: 0;
+            border-radius: 20px;
+            padding: 2px;
+            background: linear-gradient(135deg, #667eea, #a855f7, #ec4899);
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            pointer-events: none;
+        }
+        .card-design-4-inner {
+            position: relative;
+            z-index: 1;
+        }
+
+        .card-header-4 {
+            text-align: center;
+            margin-bottom: 14px;
+        }
+        .card-header-4 .catch-phrase {
+            font-size: 16px;
+            font-weight: 900;
+            background: linear-gradient(135deg, #c4b5fd, #f0abfc);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            line-height: 1.35;
+        }
+        .card-header-4 .emoji-row {
+            font-size: 26px;
+            margin-bottom: 8px;
+        }
+        .qr-box-mini {
+            background: white;
+            padding: 10px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+        }
+        .qr-box-mini canvas, .qr-box-mini img {
+            width: 120px !important;
+            height: 120px !important;
+            display: block;
+        }
+        .card-footer-4 {
+            text-align: center;
+            margin-top: 12px;
+        }
+        .card-footer-4 .scan-text {
+            font-size: 11px;
+        }
+        .card-footer-4 .brand-tag {
+            margin-top: 6px;
+        }
+
+        /* ====== PRINT GRID ====== */
+        .print-section {
+            margin-top: 60px;
+            width: 100%;
+            max-width: 800px;
+            text-align: center;
+        }
+        .print-section h2 {
+            font-size: 18px;
+            font-weight: 800;
+            color: rgba(255,255,255,0.6);
+            margin-bottom: 20px;
+        }
+        .print-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            justify-items: center;
+        }
+
+        /* ====== PRINT STYLES ====== */
+        @media print {
+            body {
+                background: white !important;
+                padding: 10mm;
+            }
+            .controls, .page-title, .page-subtitle, .design-label, .print-section h2 {
+                display: none !important;
+            }
+            .designs-grid {
+                display: none !important;
+            }
+            .print-section {
+                margin-top: 0;
+            }
+            .print-grid {
+                gap: 10mm;
+            }
+            .card-design-1, .card-design-2, .card-design-3, .card-design-4 {
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+                box-shadow: none !important;
+            }
+        }
+
+        /* ===== Feature Pills ===== */
+        .feature-pills {
+            display: flex;
+            justify-content: center;
+            gap: 6px;
+            flex-wrap: wrap;
+            margin-top: 10px;
+            position: relative;
+            z-index: 1;
+        }
+        .pill {
+            font-size: 10px;
+            font-weight: 700;
+            padding: 3px 10px;
+            border-radius: 20px;
+            background: rgba(255,255,255,0.06);
+            color: rgba(255,255,255,0.55);
+            border: 1px solid rgba(255,255,255,0.08);
+            white-space: nowrap;
+        }
+        .pill-highlight {
+            background: rgba(102,126,234,0.15);
+            color: #a78bfa;
+            border-color: rgba(102,126,234,0.2);
+        }
+    </style>
+</head>
+<body>
+
+    <h1 class="page-title">🎨 QR Kod Tasarımları</h1>
+    <p class="page-subtitle">Kafe masaları için 4 farklı premium tasarım — Yazdırmaya hazır</p>
+
+    <!-- Controls -->
+    <div class="controls">
+        <label>
+            Play Store URL:
+            <input type="text" id="urlInput" value="https://play.google.com/store/apps/details?id=com.tolak.colorsort.puzzle" placeholder="Play Store linkiniz">
+        </label>
+        <button class="btn-generate" onclick="generateAllQR()">🔄 QR Oluştur</button>
+        <button class="btn-print" onclick="window.print()">🖨️ Yazdır</button>
+    </div>
+
+    <!-- ====== DESIGN PREVIEW ====== -->
+    <div class="designs-grid">
+
+        <!-- DESIGN 1: Premium Dark -->
+        <div class="design-wrapper">
+            <span class="design-label">Tasarım 1 — Premium Dark</span>
+            <div class="card-design-1">
+                <div class="card-header-1">
+                    <div class="emoji-row">🧪🎨🧠</div>
+                    <div class="catch-phrase">Kahveni Beklerken<br>Zihnimi Rahatlat!</div>
+                    <div class="sub-phrase">Renkleri sırala, beyni çalıştır ☕</div>
+                </div>
+                <div class="qr-container">
+                    <div class="qr-box" id="qr1"></div>
+                </div>
+                <div class="feature-pills">
+                    <span class="pill pill-highlight">🆓 Ücretsiz</span>
+                    <span class="pill">🧩 100+ Bölüm</span>
+                    <span class="pill">⏱️ 2 dk Oyna</span>
+                </div>
+                <div class="card-footer-1">
+                    <div class="scan-text">
+                        <span class="scan-arrow">📲</span>
+                        Tara ve Hemen İndir!
+                    </div>
+                    <div class="store-badge">
+                        <span class="gplay-icon">▶️</span>
+                        Google Play'de Mevcut
+                    </div>
+                    <div class="brand-tag">Tolak Studio</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- DESIGN 2: Vibrant Gradient -->
+        <div class="design-wrapper">
+            <span class="design-label">Tasarım 2 — Canlı Gradyan</span>
+            <div class="card-design-2">
+                <div class="card-header-2">
+                    <div class="emoji-row">🎯🔥💜</div>
+                    <div class="catch-phrase">Sıkıldın mı?<br>Hadi Oyna! 🎮</div>
+                    <div class="sub-phrase">30 saniyede bağımlan • Tamamen ücretsiz</div>
+                </div>
+                <div class="qr-container">
+                    <div class="qr-box" id="qr2"></div>
+                </div>
+                <div class="feature-pills">
+                    <span class="pill" style="background:rgba(255,255,255,0.12);color:rgba(255,255,255,0.8);border-color:rgba(255,255,255,0.2);">🧩 Bulmaca</span>
+                    <span class="pill" style="background:rgba(255,255,255,0.12);color:rgba(255,255,255,0.8);border-color:rgba(255,255,255,0.2);">🏆 Skor Tablası</span>
+                    <span class="pill" style="background:rgba(255,255,255,0.12);color:rgba(255,255,255,0.8);border-color:rgba(255,255,255,0.2);">🎡 Çark</span>
+                </div>
+                <div class="card-footer-2">
+                    <div class="scan-text">
+                        <span class="scan-arrow">📲</span>
+                        QR Kodu Tara → İndir
+                    </div>
+                    <div class="store-badge">
+                        <span class="gplay-icon">▶️</span>
+                        Color Sort Puzzle
+                    </div>
+                    <div class="brand-tag">Tolak Studio</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- DESIGN 3: Cafe Warm -->
+        <div class="design-wrapper">
+            <span class="design-label">Tasarım 3 — Kafe Sıcaklığı</span>
+            <div class="card-design-3">
+                <div class="card-header-3">
+                    <div class="cafe-line">☕ Kafe Zamanı</div>
+                    <div class="emoji-row">🧪🎨✨</div>
+                    <div class="catch-phrase">Sipariş Gelene Kadar<br>Bir Bölüm Oyna!</div>
+                    <div class="sub-phrase">Renk sıralama bulmacası • Kafandan çıkmıyor 🤯</div>
+                </div>
+                <div class="qr-container">
+                    <div class="qr-box" id="qr3"></div>
+                </div>
+                <div class="feature-pills">
+                    <span class="pill" style="background:rgba(245,158,11,0.1);color:#fbbf24;border-color:rgba(245,158,11,0.2);">☕ Kafe'de Oyna</span>
+                    <span class="pill" style="background:rgba(245,158,11,0.1);color:#fbbf24;border-color:rgba(245,158,11,0.2);">🆓 Bedava</span>
+                </div>
+                <div class="card-footer-3">
+                    <div class="scan-text">
+                        <span class="scan-arrow">📲</span>
+                        Tara • İndir • Oyna
+                    </div>
+                    <div class="store-badge">
+                        <span class="gplay-icon">▶️</span>
+                        Google Play
+                    </div>
+                    <div class="brand-tag">Tolak Studio</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- DESIGN 4: Mini/Compact -->
+        <div class="design-wrapper">
+            <span class="design-label">Tasarım 4 — Mini Kart</span>
+            <div class="card-design-4">
+                <div class="border-glow"></div>
+                <div class="card-design-4-inner">
+                    <div class="card-header-4">
+                        <div class="emoji-row">🧪🎨</div>
+                        <div class="catch-phrase">Renkleri Sırala<br>Beyin Cimnastiği Yap!</div>
+                    </div>
+                    <div class="qr-container">
+                        <div class="qr-box-mini" id="qr4"></div>
+                    </div>
+                    <div class="card-footer-4">
+                        <div class="scan-text">
+                            <span class="scan-arrow">📲</span>
+                            Tara ve Oyna
+                        </div>
+                        <div class="brand-tag">Tolak Studio • Color Sort Puzzle</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- ====== PRINT GRID (4x per page) ====== -->
+    <div class="print-section">
+        <h2>🖨️ Yazdır: Aynı tasarımdan 4x</h2>
+        <div class="controls">
+            <select id="printDesign" style="background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.15);color:white;padding:8px 14px;border-radius:10px;font-size:13px;font-family:inherit;">
+                <option value="1">Tasarım 1 — Premium Dark</option>
+                <option value="2">Tasarım 2 — Canlı Gradyan</option>
+                <option value="3" selected>Tasarım 3 — Kafe Sıcaklığı</option>
+                <option value="4">Tasarım 4 — Mini Kart</option>
+            </select>
+            <button class="btn-print" onclick="preparePrintGrid(); setTimeout(() => window.print(), 300);">🖨️ 4x Yazdır</button>
+        </div>
+        <div class="print-grid" id="printGrid"></div>
+    </div>
+
+    <script>
+        function generateQR(containerId, url, size) {
+            const container = document.getElementById(containerId);
+            if (!container) return;
+            container.innerHTML = '';
+            
+            const qr = qrcode(0, 'M');
+            qr.addData(url);
+            qr.make();
+            
+            const moduleCount = qr.getModuleCount();
+            const canvas = document.createElement('canvas');
+            canvas.width = size;
+            canvas.height = size;
+            const ctx = canvas.getContext('2d');
+            
+            const cellSize = size / moduleCount;
+            
+            // White background
+            ctx.fillStyle = '#ffffff';
+            ctx.fillRect(0, 0, size, size);
+            
+            // Draw QR modules with rounded corners
+            for (let row = 0; row < moduleCount; row++) {
+                for (let col = 0; col < moduleCount; col++) {
+                    if (qr.isDark(row, col)) {
+                        const x = col * cellSize;
+                        const y = row * cellSize;
+                        const r = cellSize * 0.15;
+                        
+                        // Purple-tinted dark color for branding
+                        ctx.fillStyle = '#1a1a2e';
+                        
+                        ctx.beginPath();
+                        ctx.moveTo(x + r, y);
+                        ctx.lineTo(x + cellSize - r, y);
+                        ctx.quadraticCurveTo(x + cellSize, y, x + cellSize, y + r);
+                        ctx.lineTo(x + cellSize, y + cellSize - r);
+                        ctx.quadraticCurveTo(x + cellSize, y + cellSize, x + cellSize - r, y + cellSize);
+                        ctx.lineTo(x + r, y + cellSize);
+                        ctx.quadraticCurveTo(x, y + cellSize, x, y + cellSize - r);
+                        ctx.lineTo(x, y + r);
+                        ctx.quadraticCurveTo(x, y, x + r, y);
+                        ctx.closePath();
+                        ctx.fill();
+                    }
+                }
+            }
+            
+            // Draw a small emoji in center
+            const centerSize = cellSize * 7;
+            const centerX = (size - centerSize) / 2;
+            const centerY = (size - centerSize) / 2;
+            
+            ctx.fillStyle = '#ffffff';
+            ctx.beginPath();
+            ctx.arc(size/2, size/2, centerSize/2 + 2, 0, Math.PI * 2);
+            ctx.fill();
+            
+            ctx.font = `${centerSize * 0.7}px serif`;
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText('🧪', size/2, size/2 + 1);
+            
+            container.appendChild(canvas);
+        }
+
+        function generateAllQR() {
+            const url = document.getElementById('urlInput').value;
+            generateQR('qr1', url, 300);
+            generateQR('qr2', url, 300);
+            generateQR('qr3', url, 300);
+            generateQR('qr4', url, 240);
+        }
+
+        function preparePrintGrid() {
+            const designNum = document.getElementById('printDesign').value;
+            const grid = document.getElementById('printGrid');
+            const source = document.querySelector(`.card-design-${designNum}`);
+            
+            grid.innerHTML = '';
+            for (let i = 0; i < 4; i++) {
+                const clone = source.cloneNode(true);
+                grid.appendChild(clone);
+            }
+        }
+
+        // Auto-generate on load
+        window.addEventListener('DOMContentLoaded', () => {
+            generateAllQR();
+        });
+    </script>
+</body>
+</html>

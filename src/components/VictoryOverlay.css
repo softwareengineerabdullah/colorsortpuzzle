@@ -1,0 +1,303 @@
+.victory-overlay {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(0, 0, 0, 0.92);
+    z-index: 100;
+    padding: 24px;
+    padding-bottom: calc(24px + 90px + var(--safe-area-bottom, 0px));
+    /* Lift up for Banner Ad */
+    animation: fadeIn 0.3s ease-out;
+}
+
+/* Confetti */
+.confetti-container {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.confetti-piece {
+    position: absolute;
+    top: -10px;
+    width: 10px;
+    height: 10px;
+    border-radius: 2px;
+    animation: confettiFall 3s ease-in-out infinite;
+}
+
+@keyframes confettiFall {
+    0% {
+        transform: translateY(-10px) rotate(0deg);
+        opacity: 1;
+    }
+
+    100% {
+        transform: translateY(100vh) rotate(720deg);
+        opacity: 0;
+    }
+}
+
+/* Victory Card */
+.victory-card {
+    background: linear-gradient(180deg, #2d2d52 0%, #1a1a2e 100%);
+    border: 2px solid rgba(255, 255, 255, 0.15);
+    border-radius: 24px;
+    padding: 28px 24px;
+    width: 100%;
+    max-width: 300px;
+    text-align: center;
+    position: relative;
+    animation: popIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+}
+
+@keyframes popIn {
+    from {
+        opacity: 0;
+        transform: scale(0.8);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* Celebration emoji */
+.victory-emoji {
+    font-size: 56px;
+    margin-bottom: 12px;
+    animation: bounce 1s ease-in-out infinite;
+}
+
+@keyframes bounce {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+/* Title */
+.victory-title {
+    font-size: 24px;
+    font-weight: 800;
+    color: white;
+    margin-bottom: 4px;
+}
+
+.victory-level {
+    font-size: 15px;
+    color: rgba(255, 255, 255, 0.5);
+    margin-bottom: 20px;
+}
+
+/* Reward Breakdown */
+.reward-breakdown {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 14px;
+    padding: 14px;
+    margin-bottom: 20px;
+}
+
+.reward-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 10px;
+    border-radius: 8px;
+}
+
+.reward-row+.reward-row {
+    border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.reward-label {
+    font-size: 14px;
+    color: rgba(255, 255, 255, 0.75);
+    font-weight: 500;
+}
+
+.reward-value {
+    font-size: 16px;
+    font-weight: 700;
+    color: #FFD700;
+}
+
+.bonus-row {
+    background: rgba(255, 215, 0, 0.08);
+}
+
+.bonus-value {
+    color: #4ECDC4;
+}
+
+.total-row {
+    margin-top: 4px;
+    background: linear-gradient(135deg, rgba(255, 215, 0, 0.15) 0%, rgba(255, 165, 0, 0.1) 100%);
+    border-radius: 10px;
+}
+
+.total-row .reward-label {
+    font-size: 16px;
+    font-weight: 700;
+    color: white;
+}
+
+.total-value {
+    font-size: 22px;
+    font-weight: 900;
+    background: linear-gradient(135deg, #FFD700, #FFA500);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+/* Bonus row animation */
+.animate-in {
+    animation: slideInBonus 0.4s ease-out both;
+}
+
+@keyframes slideInBonus {
+    from {
+        opacity: 0;
+        transform: translateX(-20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* CLAIM BUTTON - Premium Gold Style */
+.claim-reward-btn {
+    display: block;
+    width: 100%;
+    padding: 18px 24px;
+    background: linear-gradient(135deg, #FFD700 0%, #FFA500 50%, #FF8C00 100%);
+    border: none;
+    border-radius: 14px;
+    color: #1a1a2e;
+    font-size: 18px;
+    font-weight: 900;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow:
+        0 6px 20px rgba(255, 165, 0, 0.5),
+        inset 0 2px 0 rgba(255, 255, 255, 0.4);
+    letter-spacing: 1px;
+    position: relative;
+    overflow: hidden;
+}
+
+.claim-reward-btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.5), transparent);
+    animation: shimmer 1.5s infinite;
+}
+
+@keyframes shimmer {
+    0% {
+        left: -100%;
+    }
+
+    100% {
+        left: 100%;
+    }
+}
+
+.claim-reward-btn:active {
+    transform: scale(0.97);
+}
+
+/* Action Buttons after claim */
+.victory-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.next-level-btn {
+    width: 100%;
+    padding: 16px 24px;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    border: none;
+    border-radius: 14px;
+    color: white;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+}
+
+.next-level-btn:active {
+    transform: scale(0.97);
+}
+
+.back-menu-btn {
+    padding: 14px 24px;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 12px;
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.back-menu-btn:active {
+    transform: scale(0.97);
+}
+
+/* Last level message */
+.last-level-message {
+    background: linear-gradient(135deg, #FFD700, #FFA500);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 12px;
+}
+
+.last-level-message p {
+    background: none;
+    -webkit-text-fill-color: rgba(255, 255, 255, 0.6);
+    font-size: 14px;
+    font-weight: 400;
+    margin-top: 6px;
+}
+
+/* Total coins */
+.total-coins-display {
+    margin-top: 20px;
+    font-size: 14px;
+    color: rgba(255, 255, 255, 0.5);
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}

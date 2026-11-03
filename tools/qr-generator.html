@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tolak Studio - QR Kod Oluşturucu</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Inter', -apple-system, sans-serif;
+            background: #08060f;
+            color: #fff;
+            min-height: 100vh;
+        }
+
+        /* ============ HEADER ============ */
+        .page-header {
+            text-align: center;
+            padding: 40px 20px 0;
+        }
+        .page-header h1 {
+            font-size: 32px;
+            font-weight: 900;
+            letter-spacing: -1px;
+            margin-bottom: 6px;
+        }
+        .page-header h1 span {
+            background: linear-gradient(135deg, #a78bfa, #6C63FF, #4ECDC4);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .page-header p { color: #666; font-size: 14px; }
+
+        /* ============ EDITOR PANEL ============ */
+        .editor {
+            max-width: 640px;
+            margin: 32px auto;
+            padding: 28px;
+            background: #111018;
+            border: 1px solid #1e1b2e;
+            border-radius: 20px;
+        }
+        .editor-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+        .editor-full { grid-column: 1 / -1; }
+        .field label {
+            display: block;
+            font-size: 12px;
+            font-weight: 600;
+            color: #777;
+            margin-bottom: 5px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        .field input, .field select, .field textarea {
+            width: 100%;
+            padding: 10px 14px;
+            background: #0d0b14;
+            border: 1px solid #222;
+            border-radius: 10px;
+            color: #eee;
+            font-size: 14px;
+            font-family: 'Inter', sans-serif;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+        .field input:focus, .field select:focus, .field textarea:focus { border-color: #6C63FF; }
+        .field select option { background: #111; }
+        .field textarea { resize: vertical; min-height: 44px; }
+
+        /* Color picker row */
+        .color-row {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+        }
+        .color-swatch {
+            width: 36px; height: 36px;
+            border-radius: 8px;
+            border: 2px solid #333;
+            cursor: pointer;
+            overflow: hidden;
+            flex-shrink: 0;
+        }
+        .color-swatch input[type=color] {
+            width: 50px; height: 50px;
+            margin: -7px;
+            border: none;
+            cursor: pointer;
+            background: none;
+            padding: 0;
+        }
+
+        .separator { height: 1px; background: #1e1b2e; margin: 20px 0; grid-column: 1 / -1; }
+
+        /* Generate button */
+        .gen-btn {
+            grid-column: 1 / -1;
+            padding: 14px;
+            background: linear-gradient(135deg, #6C63FF, #4ECDC4);
+            border: none;
+            border-radius: 12px;
+            color: #fff;
+            font-size: 16px;
+            font-weight: 800;
+            cursor: pointer;
+            font-family: 'Inter', sans-serif;
+            transition: transform 0.15s, box-shadow 0.15s;
+        }
+        .gen-btn:hover { transform: scale(1.01); box-shadow: 0 6px 24px rgba(108,99,255,0.3); }
+        .gen-btn:active { transform: scale(0.98); }
+
+        /* ============ PREVIEW AREA ============ */
+        .preview-area {
+            max-width: 1100px;
+            margin: 40px auto;
+            padding: 0 20px 60px;
+        }
+        .preview-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 28px;
+        }
+        .preview-bar h2 {
+            font-size: 18px;
+            font-weight: 700;
+            color: #aaa;
+        }
+        .preview-actions { display: flex; gap: 10px; }
+        .sm-btn {
+            padding: 8px 18px;
+            border: 1px solid #2a2740;
+            background: #13101e;
+            border-radius: 10px;
+            color: #aaa;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            font-family: 'Inter', sans-serif;
+            transition: all 0.15s;
+        }
+        .sm-btn:hover { border-color: #6C63FF; color: #fff; }
+        .sm-btn-primary {
+            background: #6C63FF;
+            border-color: #6C63FF;
+            color: #fff;
+        }
+        .sm-btn-primary:hover { background: #5a52e0; }
+
+        .cards-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 32px;
+            justify-content: center;
+        }
+
+        /* ============ QR CARD (UNIVERSAL) ============ */
+        .qr-card {
+            width: 300px;
+            border-radius: 22px;
+            overflow: hidden;
+            flex-shrink: 0;
+        }
+        .qr-deco { height: 4px; }
+        .qr-body {
+            padding: 26px 22px 20px;
+            text-align: center;
+        }
+
+        /* Game icon - SVG based, no emoji */
+        .game-icon {
+            width: 52px; height: 52px;
+            border-radius: 13px;
+            margin: 0 auto 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            font-weight: 900;
+        }
+        .game-icon svg { width: 28px; height: 28px; }
+
+        .game-name {
+            font-size: 20px;
+            font-weight: 900;
+            letter-spacing: -0.3px;
+            margin-bottom: 2px;
+        }
+        .game-tagline {
+            font-size: 11px;
+            margin-bottom: 18px;
+            font-weight: 500;
+        }
+
+        .qr-img-wrap {
+            background: #fff;
+            padding: 12px;
+            border-radius: 14px;
+            display: inline-block;
+            line-height: 0;
+            margin-bottom: 16px;
+        }
+        .qr-img-wrap img {
+            width: 170px; height: 170px;
+            display: block;
+            image-rendering: pixelated;
+        }
+
+        .bonus-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            padding: 7px 16px;
+            border-radius: 24px;
+            font-size: 14px;
+            font-weight: 800;
+            margin-bottom: 14px;
+        }
+
+        .cta-text {
+            font-size: 14px;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+        .steps-text {
+            font-size: 10px;
+            margin-bottom: 14px;
+            line-height: 1.5;
+        }
+        .store-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 6px 14px;
+            border-radius: 7px;
+            font-size: 10px;
+            font-weight: 600;
+        }
+        .card-foot {
+            margin-top: 12px;
+            padding-top: 10px;
+            font-size: 9px;
+            text-align: center;
+        }
+
+        /* --- THEME: DARK --- */
+        .t-dark {
+            background: linear-gradient(170deg, #16102a, #0c0a1a);
+            border: 1.5px solid rgba(255,255,255,0.07);
+            box-shadow: 0 16px 48px rgba(0,0,0,0.5);
+        }
+        .t-dark .qr-deco { background: var(--accent); }
+        .t-dark .game-icon { background: var(--accent); color: #fff; box-shadow: 0 3px 14px color-mix(in srgb, var(--accent) 40%, transparent); }
+        .t-dark .game-name { color: #fff; }
+        .t-dark .game-tagline { color: rgba(255,255,255,0.35); }
+        .t-dark .qr-img-wrap { box-shadow: 0 4px 16px rgba(0,0,0,0.4); }
+        .t-dark .bonus-pill { background: rgba(255,200,0,0.1); border: 1.5px solid rgba(255,200,0,0.3); color: #ffc800; }
+        .t-dark .cta-text { color: #fff; }
+        .t-dark .steps-text { color: rgba(255,255,255,0.3); }
+        .t-dark .store-pill { background: rgba(255,255,255,0.06); color: rgba(255,255,255,0.6); }
+        .t-dark .card-foot { border-top: 1px solid rgba(255,255,255,0.05); color: rgba(255,255,255,0.2); }
+
+        /* --- THEME: LIGHT --- */
+        .t-light {
+            background: linear-gradient(170deg, #fff, #f6f5ff);
+            border: 1.5px solid #e8e6f0;
+            box-shadow: 0 16px 48px rgba(0,0,0,0.08);
+        }
+        .t-light .qr-deco { background: var(--accent); }
+        .t-light .game-icon { background: var(--accent); color: #fff; box-shadow: 0 3px 12px color-mix(in srgb, var(--accent) 25%, transparent); }
+        .t-light .game-name { color: #1a1a2e; }
+        .t-light .game-tagline { color: #999; }
+        .t-light .qr-img-wrap { box-shadow: 0 2px 10px rgba(0,0,0,0.05); border: 1px solid #eee; }
+        .t-light .bonus-pill { background: color-mix(in srgb, var(--accent) 8%, transparent); border: 1.5px solid color-mix(in srgb, var(--accent) 25%, transparent); color: var(--accent); }
+        .t-light .cta-text { color: #1a1a2e; }
+        .t-light .steps-text { color: #aaa; }
+        .t-light .store-pill { background: #f0f0f0; color: #666; }
+        .t-light .card-foot { border-top: 1px solid #eee; color: #ccc; }
+
+        /* --- THEME: NEON --- */
+        .t-neon {
+            background: linear-gradient(170deg, #060610, #0a0a14);
+            border: 1.5px solid var(--accent);
+            box-shadow: 0 16px 48px rgba(0,0,0,0.6), 0 0 30px color-mix(in srgb, var(--accent) 10%, transparent);
+        }
+        .t-neon .qr-deco { background: var(--accent); box-shadow: 0 0 12px var(--accent); }
+        .t-neon .game-icon { background: var(--accent); color: #000; box-shadow: 0 3px 16px color-mix(in srgb, var(--accent) 35%, transparent); }
+        .t-neon .game-name { color: var(--accent); }
+        .t-neon .game-tagline { color: color-mix(in srgb, var(--accent) 40%, transparent); }
+        .t-neon .qr-img-wrap { box-shadow: 0 4px 16px rgba(0,0,0,0.4); }
+        .t-neon .bonus-pill { background: color-mix(in srgb, var(--accent) 8%, transparent); border: 1.5px solid color-mix(in srgb, var(--accent) 40%, transparent); color: var(--accent); }
+        .t-neon .cta-text { color: var(--accent); }
+        .t-neon .steps-text { color: rgba(255,255,255,0.25); }
+        .t-neon .store-pill { background: color-mix(in srgb, var(--accent) 6%, transparent); border: 1px solid color-mix(in srgb, var(--accent) 15%, transparent); color: color-mix(in srgb, var(--accent) 60%, transparent); }
+        .t-neon .card-foot { border-top: 1px solid color-mix(in srgb, var(--accent) 12%, transparent); color: color-mix(in srgb, var(--accent) 25%, transparent); }
+
+        /* ---- PRESETS ---- */
+        .presets { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 6px; }
+        .preset-btn {
+            padding: 5px 12px;
+            border-radius: 8px;
+            border: 1px solid #222;
+            background: #0d0b14;
+            color: #aaa;
+            font-size: 12px;
+            cursor: pointer;
+            font-family: 'Inter', sans-serif;
+            transition: all 0.15s;
+        }
+        .preset-btn:hover { border-color: #6C63FF; color: #fff; }
+
+        /* PRINT */
+        @media print {
+            body { background: #fff !important; }
+            .page-header, .editor, .preview-bar { display: none !important; }
+            .preview-area { margin: 0; padding: 0; }
+            .cards-row { display: block; }
+            .qr-card { margin: 24px auto; page-break-inside: avoid; page-break-after: always; box-shadow: none !important; }
+            .t-dark, .t-neon { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="page-header">
+    <h1><span>Tolak Studio</span> QR Generator</h1>
+    <p>Tum oyunlarin icin baskiya hazir QR kodlar olustur</p>
+</div>
+
+<div class="editor">
+    <div class="editor-grid">
+        <!-- Game Name -->
+        <div class="field">
+            <label>Oyun Adi</label>
+            <input type="text" id="gameName" value="Color Sort Puzzle" oninput="render()">
+            <div class="presets">
+                <button class="preset-btn" onclick="setPreset('Color Sort Puzzle','https://play.google.com/store/apps/details?id=com.tolak.colorsort.puzzle&referrer=utm_source%3Dcafe_qr','#6C63FF')">Color Sort</button>
+                <button class="preset-btn" onclick="setPreset('BlockMaster','https://play.google.com/store/apps/details?id=com.tolak.blockmaster&referrer=utm_source%3Dcafe_qr','#FF6B6B')">BlockMaster</button>
+                <button class="preset-btn" onclick="setPreset('Merge 2048','https://play.google.com/store/apps/details?id=com.tolak.merge2048&referrer=utm_source%3Dcafe_qr','#4ECDC4')">Merge 2048</button>
+                <button class="preset-btn" onclick="setPreset('Cafe Rush','https://play.google.com/store/apps/details?id=com.tolak.caferush&referrer=utm_source%3Dcafe_qr','#FF8A5B')">Cafe Rush</button>
+            </div>
+        </div>
+
+        <!-- Accent Color -->
+        <div class="field">
+            <label>Tema Rengi</label>
+            <div class="color-row">
+                <div class="color-swatch"><input type="color" id="accentColor" value="#6C63FF" oninput="render()"></div>
+                <input type="text" id="accentHex" value="#6C63FF" oninput="document.getElementById('accentColor').value=this.value;render()" style="flex:1">
+            </div>
+            <div class="presets" style="margin-top:8px">
+                <button class="preset-btn" onclick="setColor('#6C63FF')">Mor</button>
+                <button class="preset-btn" onclick="setColor('#FF6B6B')">Kirmizi</button>
+                <button class="preset-btn" onclick="setColor('#4ECDC4')">Turkuaz</button>
+                <button class="preset-btn" onclick="setColor('#FF8A5B')">Turuncu</button>
+                <button class="preset-btn" onclick="setColor('#00ff88')">Neon Yesil</button>
+                <button class="preset-btn" onclick="setColor('#FFD93D')">Altin</button>
+            </div>
+        </div>
+
+        <div class="separator"></div>
+
+        <!-- Play Store URL -->
+        <div class="field editor-full">
+            <label>Play Store / Indirme Linki</label>
+            <input type="text" id="storeUrl" value="https://play.google.com/store/apps/details?id=com.tolak.colorsort.puzzle&referrer=utm_source%3Dcafe_qr" oninput="render()">
+        </div>
+
+        <!-- Cafe Name -->
+        <div class="field">
+            <label>Kafe / Mekan Adi (opsiyonel)</label>
+            <input type="text" id="cafeName" placeholder="orn: Kahve Dunyasi" oninput="render()">
+        </div>
+
+        <!-- Bonus -->
+        <div class="field">
+            <label>Bonus Miktari</label>
+            <select id="bonusAmount" onchange="render()">
+                <option value="+50 Bonus Coin">50 Coin</option>
+                <option value="+100 Bonus Coin" selected>100 Coin</option>
+                <option value="+200 Bonus Coin">200 Coin</option>
+                <option value="+500 Bonus Coin">500 Coin</option>
+                <option value="Ucretsiz Oyna!">Bonus Yok</option>
+            </select>
+        </div>
+
+        <!-- Slogan -->
+        <div class="field editor-full">
+            <label>Alt Yazi / Slogan (opsiyonel)</label>
+            <input type="text" id="slogan" placeholder="orn: Renkleri sirala, zihni rahatla" oninput="render()">
+        </div>
+
+        <button class="gen-btn" onclick="render()">Tasarimlari Olustur</button>
+    </div>
+</div>
+
+<!-- PREVIEW -->
+<div class="preview-area">
+    <div class="preview-bar">
+        <h2>Onizleme</h2>
+        <div class="preview-actions">
+            <button class="sm-btn sm-btn-primary" onclick="window.print()">Yazdir / PDF</button>
+        </div>
+    </div>
+    <div class="cards-row" id="output"></div>
+</div>
+
+<script>
+    const QR_API = 'https://api.qrserver.com/v1/create-qr-code/?size=400x400&format=png&ecc=H&data=';
+
+    function val(id) { return document.getElementById(id).value; }
+
+    function setColor(c) {
+        document.getElementById('accentColor').value = c;
+        document.getElementById('accentHex').value = c;
+        render();
+    }
+
+    function setPreset(name, url, color) {
+        document.getElementById('gameName').value = name;
+        document.getElementById('storeUrl').value = url;
+        setColor(color);
+    }
+
+    // Simple SVG game controller icon
+    const gamepadSVG = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="3"/><line x1="6" y1="10" x2="6" y2="14"/><line x1="4" y1="12" x2="8" y2="12"/><circle cx="16" cy="10" r="1" fill="currentColor"/><circle cx="18" cy="12" r="1" fill="currentColor"/></svg>`;
+
+    function makeCard(theme, themeName) {
+        const name = val('gameName');
+        const accent = val('accentColor');
+        const cafe = val('cafeName');
+        const bonus = val('bonusAmount');
+        const slogan = val('slogan') || (cafe ? cafe : '');
+        const url = val('storeUrl');
+        const qrSrc = QR_API + encodeURIComponent(url);
+
+        return `
+        <div class="qr-card t-${theme}" style="--accent:${accent}">
+            <div class="qr-deco"></div>
+            <div class="qr-body">
+                <div class="game-icon">${gamepadSVG}</div>
+                <div class="game-name">${name}</div>
+                <div class="game-tagline">${slogan || 'Hemen Oyna!'}</div>
+                <div class="qr-img-wrap">
+                    <img src="${qrSrc}" alt="QR" loading="lazy">
+                </div>
+                <div class="bonus-pill">${bonus}</div>
+                <div class="cta-text">QR'i Tara &amp; Oyna!</div>
+                <div class="steps-text">Kamerani ac &rarr; Tara &rarr; Indir &rarr; Bonus kazan!</div>
+                <div class="store-pill">
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M3.609 1.814L13.792 12 3.61 22.186a.996.996 0 0 1-.61-.92V2.734a1 1 0 0 1 .609-.92zm10.89 10.893l2.302 2.302-10.937 6.333 8.635-8.635zm3.199-3.199l2.076 1.202a1 1 0 0 1 0 1.78l-2.076 1.203-2.54-2.54 2.54-2.645zM5.864 2.658L16.8 8.99l-2.302 2.302-8.634-8.634z"/></svg>
+                    Google Play'de Ucretsiz
+                </div>
+                <div class="card-foot">Tolak Studio</div>
+            </div>
+        </div>`;
+    }
+
+    function render() {
+        // Sync hex
+        document.getElementById('accentHex').value = document.getElementById('accentColor').value;
+
+        const out = document.getElementById('output');
+        out.innerHTML = makeCard('dark', 'Dark') + makeCard('light', 'Light') + makeCard('neon', 'Neon');
+    }
+
+    // Init
+    render();
+</script>
+
+</body>
+</html>

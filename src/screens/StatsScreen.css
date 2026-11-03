@@ -1,0 +1,259 @@
+/* Premium Stats Screen */
+.stats-screen {
+    min-height: 100vh;
+    min-height: 100dvh;
+    padding: 16px;
+    padding-top: calc(16px + var(--safe-area-top, 0px));
+    padding-bottom: calc(60px + var(--safe-area-bottom, 0px));
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+}
+
+.stats-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 24px;
+}
+
+.stats-header h1 {
+    font-size: 20px;
+    font-weight: 800;
+    color: white;
+}
+
+.spacer {
+    width: 60px;
+}
+
+.stats-content {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+/* ============================
+   HERO CARD - Main Level Progress
+   ============================ */
+.hero-stat {
+    text-align: center;
+    padding: 28px 20px;
+    background: linear-gradient(135deg, rgba(102, 126, 234, 0.2) 0%, rgba(118, 75, 162, 0.15) 100%);
+    border: 1px solid rgba(102, 126, 234, 0.3);
+    border-radius: 24px;
+    position: relative;
+    overflow: hidden;
+}
+
+.hero-stat::before {
+    content: '';
+    position: absolute;
+    width: 150px;
+    height: 150px;
+    background: rgba(102, 126, 234, 0.15);
+    border-radius: 50%;
+    top: -50px;
+    right: -30px;
+    filter: blur(30px);
+}
+
+.hero-level-label {
+    font-size: 13px;
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.5);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+}
+
+.hero-level-value {
+    font-size: 52px;
+    font-weight: 900;
+    background: linear-gradient(135deg, #667eea, #f093fb);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    line-height: 1;
+    margin-bottom: 12px;
+}
+
+.hero-progress-bar {
+    height: 6px;
+    background: rgba(255, 255, 255, 0.08);
+    border-radius: 3px;
+    overflow: hidden;
+    margin: 0 20px 8px;
+}
+
+.hero-progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #667eea, #f093fb);
+    border-radius: 3px;
+    transition: width 0.5s ease;
+}
+
+.hero-progress-text {
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.4);
+}
+
+/* ============================
+   STATS GRID - 2x3 Cards
+   ============================ */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+}
+
+.stat-card {
+    background: linear-gradient(180deg,
+            rgba(255, 255, 255, 0.1) 0%,
+            rgba(255, 255, 255, 0.04) 100%);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 20px;
+    padding: 18px 14px;
+    text-align: center;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.stat-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.15), transparent);
+}
+
+.stat-card:active {
+    transform: scale(0.97);
+}
+
+/* Special streak card */
+.stat-card.streak {
+    background: linear-gradient(180deg,
+            rgba(255, 107, 107, 0.12) 0%,
+            rgba(255, 107, 107, 0.04) 100%);
+    border-color: rgba(255, 107, 107, 0.2);
+}
+
+.stat-card.streak .stat-value {
+    color: #ff6b6b;
+}
+
+.stat-icon {
+    font-size: 30px;
+    margin-bottom: 8px;
+    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.2));
+}
+
+.stat-value {
+    font-size: 28px;
+    font-weight: 800;
+    color: white;
+    margin-bottom: 4px;
+    line-height: 1;
+}
+
+.stat-label {
+    font-size: 11px;
+    color: rgba(255, 255, 255, 0.45);
+    font-weight: 600;
+    letter-spacing: 0.3px;
+}
+
+/* ============================
+   ACHIEVEMENTS SECTION
+   ============================ */
+.achievements-section h2 {
+    font-size: 16px;
+    font-weight: 700;
+    color: rgba(255, 255, 255, 0.7);
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.achievements-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.achievement-item {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 14px 16px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 16px;
+    transition: all 0.3s ease;
+}
+
+.achievement-item.locked {
+    opacity: 0.45;
+    filter: grayscale(0.4);
+}
+
+.achievement-item.unlocked {
+    background: linear-gradient(135deg,
+            rgba(74, 222, 128, 0.1) 0%,
+            rgba(74, 222, 128, 0.04) 100%);
+    border-color: rgba(74, 222, 128, 0.25);
+    opacity: 1;
+}
+
+.achievement-icon {
+    font-size: 28px;
+    min-width: 36px;
+    text-align: center;
+    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.2));
+}
+
+.achievement-info {
+    flex: 1;
+}
+
+.achievement-name {
+    font-size: 14px;
+    font-weight: 700;
+    color: white;
+    margin-bottom: 2px;
+}
+
+.achievement-desc {
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.4);
+}
+
+.achievement-check {
+    width: 28px;
+    height: 28px;
+    background: linear-gradient(135deg, #4ade80 0%, #22c55e 100%);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 14px;
+    font-weight: 800;
+    box-shadow: 0 3px 10px rgba(74, 222, 128, 0.3);
+}
+
+.locked-icon {
+    width: 28px;
+    height: 28px;
+    background: rgba(255, 255, 255, 0.08);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+}

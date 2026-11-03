@@ -1,0 +1,311 @@
+/* Global App Styles */
+/* Google Fonts loaded via HTML <link> tags for iOS WKWebView compatibility */
+
+:root {
+  /* Vibrant Premium Color Palette */
+  --color-1: #FF6B8A;
+  /* Coral Pink */
+  --color-2: #4ADE80;
+  /* Emerald Green */
+  --color-3: #60A5FA;
+  /* Royal Blue */
+  --color-4: #FACC15;
+  /* Golden Yellow */
+  --color-5: #FB923C;
+  /* Tangerine Orange */
+  --color-6: #C084FC;
+  /* Amethyst Purple */
+  --color-7: #F472B6;
+  /* Hot Pink */
+  --color-8: #2DD4BF;
+  /* Teal */
+  --color-9: #818CF8;
+  /* Indigo */
+  --color-10: #FF8A65;
+  /* Salmon */
+  --color-11: #34D399;
+  /* Mint */
+  --color-12: #93C5FD;
+  /* Sky Blue */
+
+  /* Theme Colors */
+  --bg-dark: #0f172a;
+  --bg-darker: #1e293b;
+  --glass-bg: rgba(255, 255, 255, 0.08);
+  --glass-border: rgba(255, 255, 255, 0.15);
+
+  /* Primary Gradient */
+  --primary-gradient: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+  --gold-gradient: linear-gradient(135deg, #b8860b 0%, #8b6914 100%);
+
+  /* Spacing */
+  --safe-area-top: env(safe-area-inset-top, 0px);
+  --safe-area-bottom: env(safe-area-inset-bottom, 0px);
+
+  /* Responsive Game Variables */
+  --tube-width: clamp(48px, 15vw, 68px);
+  --tube-height: calc(var(--tube-width) * 2.5);
+  --layer-height: calc(var(--tube-height) * 0.22);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  overscroll-behavior: none;
+  font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Noto Color Emoji';
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+}
+
+#root {
+  width: 100%;
+  height: 100%;
+}
+
+.app {
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  /* Ensure dynamic viewport height */
+  overflow: hidden;
+  background: #0f172a;
+  /* Default background to avoid white bars */
+  transition: background 0.5s ease;
+}
+
+.app-container {
+  width: 100%;
+  height: 100%;
+  max-width: 480px;
+  /* Increased to allow better scaling on premium large phones like S23 Ultra */
+  margin: 0 auto;
+  position: relative;
+  overflow: hidden;
+  /* Padding handled by individual screens to allow custom spacing */
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 4px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 2px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 2px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.3);
+}
+
+/* Remove iOS input styles */
+input,
+button,
+select,
+textarea {
+  font-family: inherit;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+/* Focus styles */
+button:focus {
+  outline: none;
+}
+
+button:focus-visible {
+  outline: 2px solid rgba(255, 255, 255, 0.5);
+  outline-offset: 2px;
+}
+
+/* Disable text selection on game elements */
+.tube-container,
+.level-btn,
+.control-btn,
+.btn-play,
+.btn-menu {
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* Loading animation utility */
+@keyframes spin {
+  0% {
+    transform: rotate(0deg);
+  }
+
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes fadeIn {
+  0% {
+    opacity: 0;
+  }
+
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes slideUp {
+  0% {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes bounce {
+
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+/* Utility classes */
+.fade-in {
+  animation: fadeIn 0.3s ease-out;
+}
+
+.slide-up {
+  animation: slideUp 0.4s ease-out;
+}
+
+/* Glass card base */
+.glass-card {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: 20px;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+/* Button base */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 24px;
+  border-radius: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  border: none;
+}
+
+.btn:active {
+  transform: scale(0.97);
+}
+
+/* Common back button style */
+.back-btn {
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: white;
+  padding: 0;
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 14px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.back-btn:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.back-btn:active {
+  transform: scale(0.95);
+}
+
+/* Portrait lock message for landscape */
+@media (orientation: landscape) and (max-height: 500px) {
+  .app::before {
+    content: '📱 Lütfen cihazı dikey konuma çevirin';
+    position: fixed;
+    inset: 0;
+    background: #0f172a;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    font-weight: 600;
+    z-index: 9999;
+    text-align: center;
+    padding: 20px;
+  }
+}
+
+/* ─── iPad Responsive (768px+) ──────────────────────────────────────────
+   .app-container zaten max-width: 480px & margin: 0 auto yapıyor.
+   iPad için genişliği artırıyoruz ve global font boyutunu yükseltiyoruz. */
+
+@media (min-width: 768px) {
+  .app-container {
+    max-width: 560px;
+  }
+
+  /* Tüp boyutlarını iPad'de büyüt */
+  :root {
+    --tube-width: clamp(64px, 12vw, 88px);
+  }
+
+  /* Shop grid iPad'de 3 sütun */
+  .items-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+  }
+
+  /* Shop tab butonları daha büyük */
+  .tab-btn {
+    padding: 10px 16px;
+    font-size: 13px;
+    border-radius: 14px;
+  }
+
+  /* Back button daha büyük */
+  .back-btn {
+    width: 52px;
+    height: 52px;
+    border-radius: 16px;
+    font-size: 18px;
+  }
+
+  /* Section başlıklar */
+  .section-title {
+    font-size: 22px;
+  }
+}

@@ -1,0 +1,19 @@
+
+> color-sort-puzzle@0.0.0 build
+> tsc -b && vite build
+
+[36mvite v7.3.1 [32mbuilding client environment for production...[36m[39m
+transforming...
+[32m✓[39m 77 modules transformed.
+[33m[plugin vite:reporter] 
+(!) C:/Users/abdul/Desktop/Yeni klasör (3)/src/game/Achievements.ts is dynamically imported by C:/Users/abdul/Desktop/Yeni klasör (3)/src/store/GameContext.tsx but also statically imported by C:/Users/abdul/Desktop/Yeni klasör (3)/src/game/index.ts, dynamic import will not move module into another chunk.
+[39m
+[33m[plugin vite:reporter] 
+(!) C:/Users/abdul/Desktop/Yeni klasör (3)/src/services/index.ts is dynamically imported by C:/Users/abdul/Desktop/Yeni klasör (3)/src/screens/ShopScreen.tsx but also statically imported by C:/Users/abdul/Desktop/Yeni klasör (3)/src/components/Tube.tsx, C:/Users/abdul/Desktop/Yeni klasör (3)/src/game/ComboManager.ts, C:/Users/abdul/Desktop/Yeni klasör (3)/src/screens/LeaderboardScreen.tsx, C:/Users/abdul/Desktop/Yeni klasör (3)/src/screens/ShopScreen.tsx, C:/Users/abdul/Desktop/Yeni klasör (3)/src/store/GameContext.tsx, dynamic import will not move module into another chunk.
+[39m
+rendering chunks...
+computing gzip size...
+[2mdist/[22m[32mindex.html                 [39m[1m[2m  1.18 kB[22m[1m[22m[2m │ gzip:  0.55 kB[22m
+[2mdist/[22m[35massets/index-Ba3IY9Mv.css  [39m[1m[2m 45.36 kB[22m[1m[22m[2m │ gzip:  8.92 kB[22m
+[2mdist/[22m[36massets/index-HO7KKKDG.js   [39m[1m[2m263.07 kB[22m[1m[22m[2m │ gzip: 79.96 kB[22m
+[32m✓ built in 755ms[39m

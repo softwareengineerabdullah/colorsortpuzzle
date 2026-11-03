@@ -1,0 +1,703 @@
+.tube-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  cursor: pointer;
+  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+  position: relative;
+  -webkit-tap-highlight-color: transparent;
+  /* Ensure z-index handling allows pouring on top */
+  z-index: 10;
+}
+
+.tube-container:active {
+  transform: scale(0.93);
+}
+
+/* Selected tube - lift up with premium glow */
+.tube-container.selected {
+  transform: translateY(-16px);
+  filter: drop-shadow(0 12px 20px rgba(102, 126, 234, 0.4));
+  z-index: 20;
+}
+
+/* POURING ANIMATION STATES */
+.tube-container.pouring-source {
+  z-index: 50;
+  transition: transform 0.25s cubic-bezier(0.22, 0.68, 0.36, 1);
+}
+
+.tube-container.pouring-dest {
+  z-index: 40;
+}
+
+/* Specific rotation for pouring left/right handled in JS or specific classes */
+
+.tube-container.selected .tube {
+  border-color: rgba(102, 126, 234, 0.9);
+  box-shadow:
+    0 0 20px rgba(102, 126, 234, 0.5),
+    0 0 40px rgba(102, 126, 234, 0.2),
+    inset 0 0 15px rgba(102, 126, 234, 0.1);
+}
+
+/* Completed Tube - celebration bounce and glow */
+.tube-container.complete {
+  animation: tubeCompleteBounce 0.65s cubic-bezier(0.34, 1.56, 0.64, 1);
+  z-index: 30;
+}
+
+.tube-container.complete .tube {
+  border-color: rgba(255, 215, 0, 0.8);
+  box-shadow:
+    0 0 20px rgba(255, 215, 0, 0.4),
+    0 0 40px rgba(255, 215, 0, 0.2),
+    inset 0 0 15px rgba(255, 215, 0, 0.3);
+}
+
+@keyframes tubeCompleteBounce {
+  0% {
+    transform: scale(1) translateY(0);
+  }
+
+  40% {
+    transform: scale(1.15) translateY(-15px);
+  }
+
+  100% {
+    transform: scale(1) translateY(0);
+  }
+}
+
+/* Hint highlighting */
+.tube-container.hint-from {
+  animation: hintPulse 0.8s ease-in-out infinite;
+}
+
+.tube-container.hint-from .tube {
+  border-color: rgba(74, 222, 128, 0.9);
+  box-shadow:
+    0 0 20px rgba(74, 222, 128, 0.5),
+    0 0 40px rgba(74, 222, 128, 0.25);
+}
+
+.tube-container.hint-to {
+  animation: hintPulse 0.8s ease-in-out infinite 0.2s;
+}
+
+.tube-container.hint-to .tube {
+  border-color: rgba(251, 191, 36, 0.9);
+  box-shadow:
+    0 0 20px rgba(251, 191, 36, 0.5),
+    0 0 40px rgba(251, 191, 36, 0.25);
+}
+
+@keyframes hintPulse {
+
+  0%,
+  100% {
+    transform: scale(1);
+  }
+
+  50% {
+    transform: scale(1.06);
+  }
+}
+
+/* ============================
+   PREMIUM TUBE DESIGN
+   ============================ */
+/* ============================
+   PREMIUM TUBE SKINS
+   ============================ */
+
+/* Base Tube Structure */
+.tube {
+  width: var(--tube-width);
+  height: var(--tube-height);
+  border-radius: 8px 8px 100px 100px;
+  border: 2.5px solid rgba(255, 255, 255, 0.25);
+  border-top: 2px solid rgba(255, 255, 255, 0.15);
+  position: relative;
+  overflow: visible;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  transition: all 0.3s ease;
+  background: linear-gradient(180deg,
+      rgba(255, 255, 255, 0.08) 0%,
+      rgba(255, 255, 255, 0.03) 40%,
+      rgba(0, 0, 0, 0.05) 100%);
+  box-shadow:
+    inset 0 -4px 12px rgba(0, 0, 0, 0.15),
+    0 4px 16px rgba(0, 0, 0, 0.2),
+    0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+/* 1. CLASSIC SKIN (Default) */
+.tube.skin-default {
+  border-color: rgba(255, 255, 255, 0.25);
+  box-shadow: inset 0 0 10px rgba(255, 255, 255, 0.05);
+}
+
+/* 2. GOLD SKIN - Metallic & Shiny */
+.tube.skin-gold {
+  border-color: #FFD700;
+  background: linear-gradient(180deg,
+      rgba(255, 215, 0, 0.15) 0%,
+      rgba(255, 165, 0, 0.05) 100%);
+  box-shadow:
+    0 0 15px rgba(255, 215, 0, 0.3),
+    inset 0 0 10px rgba(255, 215, 0, 0.2),
+    0 4px 16px rgba(0, 0, 0, 0.3);
+  border-width: 3px;
+}
+
+.tube.skin-gold::after {
+  background: linear-gradient(180deg, rgba(255, 215, 0, 0.4), transparent);
+}
+
+/* 3. NEON SKIN - Glowing & Electric */
+.tube.skin-neon {
+  border-color: #00FFFF;
+  border-width: 2px;
+  background: rgba(0, 255, 255, 0.02);
+  box-shadow:
+    0 0 10px #00FFFF,
+    0 0 20px rgba(0, 255, 255, 0.4),
+    inset 0 0 10px rgba(0, 255, 255, 0.1);
+  animation: neonPulse 2s infinite alternate;
+}
+
+@keyframes neonPulse {
+  from {
+    box-shadow: 0 0 10px #00FFFF, 0 0 20px rgba(0, 255, 255, 0.4);
+    border-color: #00FFFF;
+  }
+
+  to {
+    box-shadow: 0 0 15px #FF00FF, 0 0 30px rgba(255, 0, 255, 0.5);
+    border-color: #FF00FF;
+  }
+}
+
+/* 4. CRYSTAL SKIN - Clear & Sharp */
+.tube.skin-crystal {
+  border: 3px solid rgba(255, 255, 255, 0.6);
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0.05) 50%, rgba(255, 255, 255, 0.0) 51%, rgba(255, 255, 255, 0.1) 100%);
+  backdrop-filter: blur(2px);
+  box-shadow:
+    0 0 15px rgba(255, 255, 255, 0.3),
+    inset 0 0 20px rgba(255, 255, 255, 0.2);
+}
+
+/* 5. DARK SKIN - Sleek & Smoky */
+.tube.skin-dark {
+  border: 2px solid rgba(0, 0, 0, 0.8);
+  background: rgba(0, 0, 0, 0.4);
+  box-shadow:
+    0 4px 12px rgba(0, 0, 0, 0.5),
+    inset 0 0 20px rgba(0, 0, 0, 0.8);
+}
+
+/* 6. RAINBOW SKIN - Animated RGB */
+/* 6. RAINBOW SKIN - Animated RGB */
+/* Custom Border Effect Element */
+.tube-border-effect {
+  position: absolute;
+  inset: -3px;
+  border-radius: 10px 10px 30px 30px;
+  pointer-events: none;
+  z-index: -1;
+  display: none;
+}
+
+/* 6. RAINBOW SKIN */
+.tube.skin-rainbow {
+  border: 2px solid rgba(255, 255, 255, 0.2);
+  /* Slight white border for structure */
+  background: linear-gradient(180deg,
+      rgba(255, 255, 255, 0.1) 0%,
+      rgba(255, 255, 255, 0.05) 100%);
+  box-shadow: 0 0 15px rgba(255, 255, 255, 0.2);
+}
+
+.tube.skin-rainbow .tube-border-effect {
+  display: block;
+  background: linear-gradient(45deg, #ff0000, #ff7300, #fffb00, #48ff00, #00ffd5, #002bff, #7a00ff, #ff00c8, #ff0000);
+  background-size: 300%;
+  animation: rainbowBorder 3s linear infinite;
+
+  /* Mask to create a border */
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+
+  mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+  padding: 3px;
+  /* Thickness of the rainbow border */
+
+  filter: drop-shadow(0 0 5px rgba(255, 255, 255, 0.5));
+}
+
+
+@keyframes rainbowBorder {
+  0% {
+    background-position: 0% 50%;
+  }
+
+  50% {
+    background-position: 100% 50%;
+  }
+
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+/* Generic Custom Skin Support (For all new gradient skins) */
+.tube.skin-custom {
+  border-color: rgba(255, 255, 255, 0.1);
+  box-shadow: 0 0 15px rgba(255, 255, 255, 0.15);
+}
+
+.tube.skin-custom .tube-border-effect {
+  display: block;
+  /* Background set via inline style in JS */
+
+  /* Mask to create a border */
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+
+  mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+  padding: 3px;
+  /* Thickness */
+
+  filter: drop-shadow(0 0 5px rgba(255, 255, 255, 0.3));
+}
+
+/* Glass reflection - the premium look */
+.tube-glass {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(105deg,
+      rgba(255, 255, 255, 0.2) 0%,
+      rgba(255, 255, 255, 0.08) 20%,
+      transparent 40%,
+      transparent 60%,
+      rgba(255, 255, 255, 0.04) 80%,
+      rgba(255, 255, 255, 0.12) 100%);
+  pointer-events: none;
+  z-index: 2;
+  border-radius: 6px 6px 90px 90px;
+  /* Match tube border */
+  overflow: hidden;
+  /* Keep glass effect inside */
+}
+
+/* Left edge highlight for depth */
+.tube::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 15%;
+  background: linear-gradient(180deg,
+      rgba(255, 255, 255, 0.15) 0%,
+      rgba(255, 255, 255, 0.08) 50%,
+      rgba(255, 255, 255, 0.04) 100%);
+  border-radius: 8px 0 0 100px;
+  z-index: 3;
+  pointer-events: none;
+}
+
+/* Top rim shadow */
+.tube::after {
+  content: '';
+  position: absolute;
+  top: -1px;
+  left: -1px;
+  right: -1px;
+  height: 6px;
+  background: linear-gradient(180deg,
+      rgba(255, 255, 255, 0.2),
+      transparent);
+  border-radius: 8px 8px 0 0;
+  z-index: 4;
+  pointer-events: none;
+}
+
+/* ============================
+   LIQUID STREAM — Realistic
+   ============================ */
+.liquid-stream {
+  position: absolute;
+  width: 10px;
+  height: 0;
+  top: -2px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: white;
+  z-index: 99;
+  border-radius: 0 0 50% 50%;
+  pointer-events: none;
+  opacity: 0;
+  transition: transform 0.25s cubic-bezier(0.22, 0.68, 0.36, 1), opacity 0.08s;
+  filter: blur(0.3px);
+}
+
+/* Inner shine on the stream for realism */
+.liquid-stream::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 1px;
+  width: 3px;
+  height: 100%;
+  background: linear-gradient(180deg, rgba(255,255,255,0.5), rgba(255,255,255,0.15));
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+/* Drip droplet at the tip */
+.liquid-stream::after {
+  content: '';
+  position: absolute;
+  bottom: -5px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 12px;
+  height: 12px;
+  background: inherit;
+  border-radius: 50%;
+  opacity: 0.85;
+  filter: blur(0.5px);
+  animation: dripWobble 0.3s ease-in-out infinite alternate;
+}
+
+@keyframes dripWobble {
+  0% { transform: translateX(-50%) scaleX(1) scaleY(1); }
+  100% { transform: translateX(-50%) scaleX(0.85) scaleY(1.15); }
+}
+
+.tube-container.pouring-source .liquid-stream {
+  opacity: 0.92;
+  height: calc(var(--tube-height) + 30px);
+  transition: transform 0.25s cubic-bezier(0.22, 0.68, 0.36, 1), height 0.15s ease-in, opacity 0.1s;
+  animation: streamWobble 0.25s ease-in-out infinite alternate;
+}
+
+@keyframes streamWobble {
+  0% { width: 10px; }
+  50% { width: 11px; }
+  100% { width: 9px; }
+}
+
+/* ============================
+   COLOR LAYERS
+   ============================ */
+.tube-layers {
+  display: flex;
+  flex-direction: column-reverse;
+  padding: 4px;
+  gap: 0;
+  /* Merged for liquid effect */
+  z-index: 1;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.tube-layer {
+  height: var(--layer-height);
+  border-radius: 6px;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+}
+
+.tube-layer.filled {
+  animation: fillIn 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+  box-shadow:
+    inset 0 2px 4px rgba(255, 255, 255, 0.3),
+    inset 0 -2px 4px rgba(0, 0, 0, 0.15),
+    0 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+.tube-layer.empty {
+  background: transparent;
+}
+
+/* Dynamic Pouring Animations
+   Matches the 400ms React state timeout:
+   - 0ms to 120ms: Tube rotates
+   - 100ms to 350ms: Liquid flows (250ms duration)
+   - 350ms to 400ms: Stream ends and state commits
+*/
+
+.tube-layer.pouring-out {
+  animation: pourShrinkOut 0.22s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+  animation-delay: 0.08s !important;
+  transform-origin: bottom;
+}
+
+.tube-layer.pouring-in {
+  animation: pourFillIn 0.22s cubic-bezier(0.0, 0.5, 0.3, 1) forwards;
+  animation-delay: 0.12s !important;
+  transform-origin: bottom;
+  height: 0;
+}
+
+@keyframes pourShrinkOut {
+  0% {
+    height: var(--layer-height);
+    opacity: 1;
+    transform: scaleY(1);
+  }
+  60% {
+    height: calc(var(--layer-height) * 0.3);
+    opacity: 0.8;
+    transform: scaleY(0.8);
+  }
+  100% {
+    height: 0;
+    opacity: 0.4;
+    transform: scaleY(0);
+  }
+}
+
+@keyframes pourFillIn {
+  0% {
+    height: 0;
+    opacity: 0.4;
+    transform: scaleY(0);
+  }
+  40% {
+    opacity: 0.7;
+    transform: scaleY(0.6);
+  }
+  80% {
+    height: var(--layer-height);
+    opacity: 0.95;
+    transform: scaleY(1.05);
+  }
+  100% {
+    height: var(--layer-height);
+    opacity: 1;
+    transform: scaleY(1);
+  }
+}
+
+/* Hidden/Stone Types */
+/* Hidden/Stone Types */
+.tube-layer.hidden-block {
+  background: linear-gradient(135deg, rgba(80, 80, 90, 0.95), rgba(40, 40, 50, 0.98));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow:
+    inset 0 0 15px rgba(0, 0, 0, 0.6),
+    0 2px 5px rgba(0, 0, 0, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  position: relative;
+  overflow: hidden;
+  backdrop-filter: blur(4px);
+}
+
+/* Animated fog/mist inside hidden block */
+.tube-layer.hidden-block::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.1), transparent 70%);
+  animation: mistPulse 3s ease-in-out infinite;
+  opacity: 0.6;
+}
+
+@keyframes mistPulse {
+
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.4;
+  }
+
+  50% {
+    transform: scale(1.2);
+    opacity: 0.7;
+  }
+}
+
+.tube-layer.stone-block {
+  background: #3a3a3c;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  /* Stone texture pattern */
+  background-image: radial-gradient(rgba(255, 255, 255, 0.1) 1px, transparent 1px), radial-gradient(rgba(0, 0, 0, 0.1) 1px, transparent 1px);
+  background-size: 8px 8px;
+  background-position: 0 0, 4px 4px;
+  box-shadow:
+    inset 0 2px 5px rgba(255, 255, 255, 0.1),
+    inset 0 -2px 5px rgba(0, 0, 0, 0.3);
+  border: 1px solid rgba(0, 0, 0, 0.2);
+}
+
+/* Shine effect on blocks */
+.layer-shine {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 40%;
+  background: linear-gradient(to bottom, rgba(255, 255, 255, 0.2), transparent);
+  pointer-events: none;
+}
+
+@keyframes fillIn {
+  0% {
+    height: 0;
+    opacity: 0.5;
+  }
+
+  100% {
+    height: var(--layer-height);
+    opacity: 1;
+  }
+}
+
+/* Completion animations */
+.complete-indicator {
+  position: absolute;
+  top: 35%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 40px;
+  animation: crownPop 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+  z-index: 20;
+  pointer-events: none;
+  /* Fix: Don't block clicks on tubes above/below */
+  filter: drop-shadow(0 0 10px rgba(255, 215, 0, 0.6));
+}
+
+@keyframes crownPop {
+  0% {
+    transform: translate(-50%, -50%) scale(0) translateY(20px);
+    opacity: 0;
+  }
+
+  100% {
+    transform: translate(-50%, -50%) scale(1) translateY(0);
+    opacity: 1;
+  }
+}
+
+.complete-stars {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 15;
+}
+
+.complete-star {
+  position: absolute;
+  font-size: 14px;
+  opacity: 0;
+  filter: drop-shadow(0 0 5px white);
+}
+
+.complete-star:nth-child(1) {
+  top: 20%;
+  left: 20%;
+  animation: starTwinkle 0.8s ease-out forwards 0.1s;
+}
+
+.complete-star:nth-child(2) {
+  top: 20%;
+  right: 20%;
+  animation: starTwinkle 0.8s ease-out forwards 0.2s;
+}
+
+.complete-star:nth-child(3) {
+  bottom: 30%;
+  left: 30%;
+  animation: starTwinkle 0.8s ease-out forwards 0.3s;
+}
+
+.complete-star:nth-child(4) {
+  bottom: 30%;
+  right: 30%;
+  animation: starTwinkle 0.8s ease-out forwards 0.4s;
+}
+
+@keyframes starTwinkle {
+  0% {
+    transform: scale(0) rotate(0deg);
+    opacity: 0;
+  }
+
+  50% {
+    transform: scale(1.2) rotate(180deg);
+    opacity: 1;
+  }
+
+  100% {
+    transform: scale(1) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+/* Hint Arrow Animation */
+.hint-arrow {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 32px;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.3));
+  z-index: 100;
+  animation: arrowBounce 1s infinite;
+}
+
+/* Up arrow (Source) */
+.tube-container:has(.hint-arrow:first-child) .hint-arrow {
+  top: -50px;
+}
+
+/* Down arrow (Target) */
+.tube-container:has(.hint-arrow:last-child) .hint-arrow {
+  top: -50px;
+}
+
+/* Using specific positioning based on emoji content isn't robust in CSS alone */
+/* Let's rely on the JS structure: if isHintFrom -> render 👆 top. if isHintTo -> render 👇 top */
+/* Actually both can be at top for visibility */
+
+.hint-arrow {
+  top: -50px;
+}
+
+@keyframes arrowBounce {
+
+  0%,
+  100% {
+    transform: translateX(-50%) translateY(0);
+  }
+
+  50% {
+    transform: translateX(-50%) translateY(-10px);
+  }
+}

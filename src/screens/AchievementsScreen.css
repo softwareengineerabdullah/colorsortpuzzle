@@ -1,0 +1,171 @@
+.achievements-screen {
+    height: 100vh;
+    height: 100dvh;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    padding: 16px;
+    padding-top: calc(16px + var(--safe-area-top, 0px));
+    padding-bottom: calc(60px + var(--safe-area-bottom, 0px));
+    box-sizing: border-box;
+}
+
+.ach-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 16px;
+}
+
+.ach-header h1 {
+    font-size: 20px;
+    font-weight: 800;
+    color: white;
+}
+
+.ach-summary {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background: linear-gradient(135deg, rgba(255, 215, 0, 0.2), rgba(255, 165, 0, 0.1));
+    border: 1px solid rgba(255, 215, 0, 0.3);
+    border-radius: 16px;
+    padding: 16px;
+    margin-bottom: 20px;
+}
+
+.ach-count {
+    font-size: 32px;
+    font-weight: 900;
+    color: #FFD700;
+}
+
+.ach-label {
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.6);
+    text-transform: uppercase;
+}
+
+.ach-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    overflow-y: auto;
+    flex: 1;
+}
+
+.ach-card {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: rgba(255, 255, 255, 0.06);
+    border: 2px solid rgba(255, 255, 255, 0.1);
+    border-radius: 14px;
+    padding: 14px;
+    transition: all 0.3s ease;
+}
+
+.ach-card.unlocked:not(.claimed) {
+    border-color: rgba(255, 215, 0, 0.5);
+    background: rgba(255, 215, 0, 0.1);
+    animation: achReady 1.5s ease-in-out infinite;
+}
+
+@keyframes achReady {
+
+    0%,
+    100% {
+        box-shadow: 0 0 0 0 rgba(255, 215, 0, 0.3);
+    }
+
+    50% {
+        box-shadow: 0 0 15px 3px rgba(255, 215, 0, 0.2);
+    }
+}
+
+.ach-card.locked {
+    opacity: 0.4;
+}
+
+.ach-card.claimed {
+    opacity: 0.6;
+    border-color: rgba(74, 222, 128, 0.3);
+}
+
+.ach-icon {
+    font-size: 36px;
+    min-width: 50px;
+    text-align: center;
+}
+
+.ach-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.ach-title {
+    font-size: 16px;
+    font-weight: 700;
+    color: white;
+    margin-bottom: 4px;
+}
+
+.ach-desc {
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.5);
+}
+
+.ach-reward-section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+}
+
+.ach-reward {
+    font-size: 14px;
+    font-weight: 700;
+    color: #FFD700;
+}
+
+.ach-claim-btn {
+    padding: 8px 16px;
+    background: linear-gradient(135deg, #FFD700, #FFA500);
+    border: none;
+    border-radius: 8px;
+    color: #1a1a2e;
+    font-size: 12px;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: 0 3px 10px rgba(255, 165, 0, 0.4);
+}
+
+.ach-claim-btn:active {
+    transform: scale(0.95);
+}
+
+.ach-done {
+    font-size: 20px;
+    color: #4ade80;
+}
+
+.coins-badge {
+    background: linear-gradient(135deg, rgba(255, 215, 0, 0.3), rgba(255, 165, 0, 0.2));
+    padding: 8px 14px;
+    border-radius: 20px;
+    font-weight: 700;
+    color: #FFD700;
+    font-size: 14px;
+    border: 1px solid rgba(255, 215, 0, 0.3);
+}
+
+.back-btn {
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 10px;
+    color: white;
+    padding: 10px 16px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+}

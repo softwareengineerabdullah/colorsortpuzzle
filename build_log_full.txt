@@ -1,0 +1,9 @@
+
+> color-sort-puzzle@0.0.0 build
+> tsc -b && vite build
+
+src/game/LevelGenerator.ts(2,10): error TS2305: Module '"./types"' has no exported member 'Level'.
+src/i18n/translations.ts(120,7): error TS2741: Property 'leaderboard' is missing in type '{ appName: string; enjoyTheGame: string; play: string; continue: string; levels: string; shop: string; stats: string; settings: string; dailyQuests: string; progressLabel: string; quests: string; ... 73 more ...; streakDay: string; }' but required in type 'Translations'.
+src/i18n/translations.ts(220,7): error TS2741: Property 'leaderboard' is missing in type '{ appName: string; enjoyTheGame: string; play: string; continue: string; levels: string; shop: string; stats: string; settings: string; dailyQuests: string; progressLabel: string; quests: string; ... 73 more ...; streakDay: string; }' but required in type 'Translations'.
+src/screens/LeaderboardScreen.tsx(4,30): error TS2305: Module '"../services"' has no exported member 'LeaderboardEntry'.
+src/store/GameContext.tsx(629,13): error TS2353: Object literal may only specify known properties, and 'currentPouringEffect' does not exist in type 'GameContextType'.
